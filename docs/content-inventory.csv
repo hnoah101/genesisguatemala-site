@@ -1,0 +1,16 @@
+url,status,title,type,language,in_nav,key_content,images,issues,decision,new_url
+/,200,Project Genesis,home,en (Weglot JS es),yes,"Hero ""we turn dreams into reality""; mission blurb; 4 program cards; donate CTA",7 (2016 photo shoot + 2 social-media JPEGs),"3 of 4 program cards link to 404s; lowercase generic H1; no meta description",keep (rewrite),/en/ + /es/
+/home,200,Project Genesis,home duplicate,en,no,Same as /,same,"Duplicate of / with canonical to /; in sitemap",merge,/en/
+/about,200,About Us — Project Genesis,about,en,yes,"Mission; Our Story (2012 founding by Ricardo Armas); Meet Ricardo",2,"Personal family details about founder; no team, registration or financial info",keep (rewrite + add transparency),/en/about/
+/programs,200,Programs — Project Genesis,programs index,en,yes,"Only Education card shown; Sponsor a child $30/mo and $365/yr; one volunteer quote",4,"3 programs missing from grid; sponsorship 'Learn more' not linked; tier copy disagrees with /programs/education",keep (rebuild),/en/programs/
+/programs-1,200,Services 3 — Project Genesis,orphan programs page,en,no,"Full copy for all 4 programs incl. impact numbers (1,000 scholarships; 1,600 backpacks; 150,000 meals)",0,"Hidden, template title 'Services 3', but in sitemap; best program copy on the site lives here",merge into program pages,/en/programs/
+/programs/education,200,Education — Project Genesis,program detail,en,via card,"What we do; homework help; English/reading/math; scholarships; sponsorship tiers",3,"Typo 'contribution.s.'; 'Annual Membership' vs 'Annual Sponsorship'; audio vs video message mismatch",keep (rewrite),/en/programs/education/
+/programs/nutrition,404,,program detail,,via card,,,"Linked from home; 404",create (copy from /programs-1),/en/programs/nutrition/
+/programs/healthcare,404,,program detail,,via card,,,"Linked from home; 404",create (copy from /programs-1),/en/programs/health/
+/programs/jobs,404,,program detail,,via card,,,"Linked from home; 404",create (copy from /programs-1),/en/programs/vocational-training/
+/donate,200,Donate — Project Genesis,donate,en,yes,"One paragraph + 'Donate now' to http://genesis.causevox.com",1,"Off-site, plain-http link; no amounts, no recurring option, no tax info; broken newsletter block visible",replace,/en/donate/
+/contact,200,Contact — Project Genesis,contact,en,yes,"info@ email; Squarespace form (first, last, email, message)",1,"Broken newsletter block visible; form destination unknown",keep (rebuild),/en/contact/
+/join,200,Join — Project Genesis,template leftover,en,no,"Squarespace business-coaching template: $39/mo membership, class packs",0,"Wrong-organisation content live and in sitemap",cut,/en/sponsor/ (301)
+/beginners-guide,200,Beginner's Guide — Project Genesis,template leftover,en,no,"Template 'guide to business' + Download PDF",0,"Template content live and in sitemap",cut,/en/ (301)
+/beginners-guide-to-business,unknown,,template leftover,,no,Linked from /join,,"Not crawled",cut,/en/ (301)
+/cart,200,Project Genesis,commerce,en,icon,"Empty Squarespace cart",0,"Commerce enabled with nothing to sell; cart icon in header",cut,/en/donate/ (301)
