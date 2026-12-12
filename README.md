@@ -11,9 +11,11 @@ Files:
 
 ---
 
-## 1. Blocking question first
+## 1. The constraint everything else follows
 
-**Nobody can pick a donation tool until we know which legal entity receives US donations.** I found no US 501(c)(3) under this organisation's name in public search results (ProPublica lists several unrelated "Project Genesis" charities) [Likely, not exhaustive]. The site says "registered nonprofit" without saying where. Stripe, Donorbox, Givebutter and Every.org all need either a US 501(c)(3), a US fiscal sponsor, or (for Stripe alone) an organisation registered in a Stripe-supported country. Guatemala is not on Stripe's nonprofit-programme country list [Certain] and I believe Stripe does not onboard Guatemalan businesses at all [Likely]. See section 5 and the open questions in section 9.
+**Project Genesis has no US legal entity, so gifts are not tax-deductible** [Certain, confirmed by Hakim 11 Dec 2026]. Donations go into a US Stripe account set up as a sole proprietorship held personally by a volunteer, with no tax ID, and are passed on to the founder in Guatemala. The new site must not claim or imply deductibility anywhere, in either language.
+
+This rules out Every.org (needs a US 501(c)(3), fiscal sponsor or equivalency determination) [Certain] and the Stripe nonprofit rate (needs tax-exempt documentation) [Certain]. Guatemala is not on Stripe's nonprofit country list [Certain], and I believe Stripe does not onboard Guatemalan organisations at all [Likely]. Two risks of the current arrangement: money received in a personal account may be reportable as the holder's income [Likely; check with an accountant], and donors giving to an individual's account need a clear explanation to trust it [Likely]. The long-term fix is a US fiscal sponsor or a US nonprofit; that decision is Hakim's. See sections 6 and 10.
 
 ---
 
@@ -107,7 +109,9 @@ Gap: I could not reach the Wayback Machine from here, so URLs from any site befo
 ## 6. Donation setup
 
 ### Current flow [Certain]
-Site `Donate now` → `http://genesis.causevox.com` (CauseVox). CauseVox processes through Stripe or PayPal; which one this account uses, and whether any monthly donors exist, is unknown. Separate CauseVox subdomains and volunteer-run GoFundMe pages also collect money under the name.
+- Site `Donate now` → `http://genesis.causevox.com` (CauseVox, free plan with donor tips), which pays out to the personal sole-proprietorship Stripe account described in section 1.
+- Since 11 Dec 2026 there is also a $30/month Stripe Payment Link in that same account, so CauseVox is no longer the only way in.
+- Separate CauseVox subdomains (`projectgenesis`, `sponsorgenesis`) and volunteer-run GoFundMe pages also collect money under the name. Whether they are still active is unknown.
 
 ### Comparison (prices checked 11 Dec 2026 on each vendor's pricing page)
 
@@ -122,12 +126,18 @@ Site `Donate now` → `http://genesis.causevox.com` (CauseVox). CauseVox process
 | Who must the org be | US 501(c)(3) or org in a Stripe country | Same (connects your Stripe) | US nonprofit [Likely] | US 501(c)(3), US fiscal sponsor, or equivalency determination [Certain] |
 | Maintenance for us | Highest: we own code, receipts, webhooks | Low | Low | Lowest |
 
-### Recommendation [Likely, conditional on the entity answer]
-- **If there is a US 501(c)(3) or fiscal sponsor with its own Stripe account:** Donorbox Standard. Fees are about 3 points higher than raw Stripe, but it gives monthly giving, receipts, a donor portal and a $195 donor migration without Claude maintaining payment code for a small nonprofit. Every.org is the cheaper choice if the org can live without sponsorship-specific features and a branded form.
-- **If a fiscal sponsor already runs its own donation platform:** use theirs; sponsors usually require it [Likely].
-- **If there is no US entity:** none of the four can issue US tax receipts. Getting a fiscal sponsor (typically 5 to 10% of gifts [Guessing]) is the decision to make before the build, not after.
-- **Not recommended:** a custom Stripe Checkout build. The fee saving on a small donor base does not pay for owning receipts, failed-payment handling and webhooks.
-- Whatever is chosen, retire the extra CauseVox pages and ask the GoFundMe organisers to point to the new Donate page, so there is one place to give.
+### Recommendation
+
+**Now, while there is no US entity [Likely]:** use Stripe Payment Links in the existing account for one-time gifts, $30/month and $365/year sponsorship. No code to maintain; Stripe's customer portal lets donors cancel or change their card. The site embeds nothing: buttons link out to Stripe. Copy on Donate and Sponsor states plainly, in both languages, that gifts are not tax-deductible and how money reaches Guatemala. Retire CauseVox once its recurring donors (if any) have moved: both run on the same Stripe account, so moving them may not need donors to re-enter cards [Guessing; check whether CauseVox subscriptions live in that Stripe account or in CauseVox's own].
+
+**When a fiscal sponsor or US nonprofit exists:**
+- If the sponsor runs its own donation platform, use theirs; sponsors usually require it [Likely].
+- Otherwise Donorbox Standard on the new entity's Stripe account. Fees are about 3 points above raw Stripe, but it gives receipts, monthly giving, a donor portal and a $195 donor migration without Claude maintaining payment code. Every.org is the cheaper option if a branded form and sponsorship features are not needed.
+- Fiscal sponsors typically keep 5 to 10% of gifts [Guessing].
+
+**Not recommended at any stage:** a custom Stripe Checkout build with receipts and webhooks. The fee saving on a small donor base does not pay for the maintenance.
+
+Whatever is chosen, retire the extra CauseVox pages and ask the GoFundMe organisers to point to the new Donate page, so there is one place to give.
 
 ---
 
@@ -178,8 +188,9 @@ Cut-over checklist (build phase): lower DNS TTL a week ahead; ship `_redirects`;
 ## 10. Open questions for Hakim
 
 **Legal and money (blocking the donation decision)**
-1. Is there a US 501(c)(3), a US fiscal sponsor, or only the Guatemalan registration? Name and EIN / registration number.
-2. Who owns the CauseVox account? Does it use Stripe or PayPal? How many donors, average gift, and how many are monthly?
+1. Fiscal sponsor or US nonprofit: which route, and when? Until then the site states gifts are not tax-deductible. What is the Guatemalan registration type and number, if any?
+2. How many CauseVox donors are there, average gift, and how many are monthly? Do their subscriptions live in the Stripe account or inside CauseVox?
+2a. Have you asked an accountant how the pass-through to Ricardo is treated for tax? [Likely needed]
 3. Are `projectgenesis.causevox.com`, `sponsorgenesis.causevox.com` and the GoFundMe pages still collecting? Who controls each?
 4. How does child sponsorship work today: how many sponsors, and can the photo / letter / message promises be kept for each?
 
