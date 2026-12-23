@@ -1,0 +1,15 @@
+# Old Squarespace URLs, from docs/phase1-discovery.md. The root is handled by functions/index.js.
+/home                          /en/ 301
+/about                         /en/about/ 301
+/programs                      /en/programs/ 301
+/programs-1                    /en/programs/ 301
+/programs/education            /en/programs/education/ 301
+/programs/nutrition            /en/programs/nutrition/ 301
+/programs/healthcare           /en/programs/health/ 301
+/programs/jobs                 /en/programs/vocational-training/ 301
+/donate                        /en/donate/ 301
+/contact                       /en/contact/ 301
+/join                          /en/sponsor/ 301
+/beginners-guide               /en/ 301
+/beginners-guide-to-business   /en/ 301
+/cart                          /en/donate/ 301

@@ -1,0 +1,22 @@
+---
+import { isDraft } from '../lib/site';
+import { ui } from '../lib/ui';
+import type { Lang } from '../lib/routes';
+interface Props { lang: Lang; items: string[] }
+const { lang, items } = Astro.props;
+---
+{isDraft && items.length > 0 && (
+  <aside class="pending" aria-label={ui[lang].toConfirm}>
+    <p><strong>{ui[lang].toConfirm}</strong></p>
+    <ul>{items.map((item) => <li>{item}</li>)}</ul>
+  </aside>
+)}
+
+<style>
+  .pending {
+    max-width: var(--measure); margin-top: 2.5rem; padding: 1rem 1.25rem;
+    border: var(--line) dashed var(--muted); background: var(--paper); color: var(--ink);
+    font-size: var(--text-small);
+  }
+  ul { margin-top: 0.35rem; padding-left: 1.2em; }
+</style>

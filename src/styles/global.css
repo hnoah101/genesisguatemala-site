@@ -1,0 +1,58 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-body) / 1.6 var(--body);
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.06; text-wrap: balance; }
+h1 { font-size: var(--text-h1); letter-spacing: -0.01em; }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); line-height: 1.15; }
+p { text-wrap: pretty; }
+img, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { color: var(--accent-strong); text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+/* Blue focus ring disappears on blue and red paint, so it turns white there. */
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--paper); }
+
+.wrap { width: 100%; max-width: calc(var(--page) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: var(--measure); }
+.small { font-size: var(--text-small); }
+.muted { color: var(--muted); }
+
+.skip { position: absolute; left: var(--gutter); top: -5rem; z-index: 10; background: var(--paper); padding: 0.75rem 1rem; }
+.skip:focus { top: 0.5rem; }
+
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 3rem; padding: 0.625rem 1.5rem;
+  border: var(--line) solid var(--accent); border-radius: var(--radius-control);
+  background: var(--accent); color: var(--on-accent);
+  font-weight: 650; line-height: 1.2; text-decoration: none;
+  transition: background-color var(--quick);
+}
+.button:hover { background: var(--accent-strong); border-color: var(--accent-strong); color: var(--on-accent); }
+.button:active { transform: translateY(1px); }
+.button.secondary { background: transparent; border-color: var(--ink); color: var(--ink); }
+.button.secondary:hover { background: var(--ink); color: var(--paper); }
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+.prose { max-width: var(--measure); }
+.prose > * + * { margin-top: 1.1em; }
+.prose > * + h2 { margin-top: 1.6em; }
+.prose h2 { font-size: var(--text-h3); }
+.prose > h2 + * { margin-top: 0.5em; }
+.prose ul { padding-left: 1.2em; }
+.prose li + li { margin-top: 0.35em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

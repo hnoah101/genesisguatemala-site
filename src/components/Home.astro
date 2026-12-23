@@ -1,0 +1,120 @@
+---
+import { getEntry } from 'astro:content';
+import Blocks from './Blocks.astro';
+import Photo from './Photo.astro';
+import Pending from './Pending.astro';
+import ProgramWall from './ProgramWall.astro';
+import { href, type Lang } from '../lib/routes';
+import { ui } from '../lib/ui';
+import desks from '../assets/photos/desks.jpg';
+import ricardo from '../assets/photos/ricardo.jpg';
+import building from '../assets/photos/building.jpg';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { data: c } = (await getEntry('home', lang))!;
+const t = ui[lang];
+---
+<section class="hero">
+  <div class="top">
+    <div class="copy">
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+      <p class="actions">
+        <a class="button" href={href('donate', lang)}>{t.donate}</a>
+        <a class="button secondary" href={href('programs', lang)}>{c.seePrograms}</a>
+      </p>
+    </div>
+    <div class="photo"><Photo src={desks} alt={c.heroAlt} sizes="(max-width: 56rem) 100vw, 45vw" eager /></div>
+  </div>
+  <Blocks class="wide" drop rows={[
+    'b...RRR...........oo',
+    'b...yRoog.bbrrrryyob',
+    'bbyyyooggg' + 'bbggggyyob',
+  ]} />
+  <Blocks class="narrow" drop rows={['b.RRR....g', 'byyRoo.bbg', 'bbyyoobbgg']} />
+</section>
+
+<section class="section wrap">
+  <h2 class="programs-title">{c.programsTitle}</h2>
+  <ProgramWall lang={lang} />
+  <Pending lang={lang} items={[c.healthPhotoPending]} />
+</section>
+
+<section class="story">
+  <div class="wrap">
+    <div class="portrait"><Photo src={ricardo} alt={c.storyAlt} sizes="(max-width: 48rem) 100vw, 480px" /></div>
+    <div class="text">
+      <h2>{c.storyTitle}</h2>
+      {c.story.map((p) => <p>{p}</p>)}
+      <p><a href={href('about', lang)}>{c.storyLink}</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="give">
+  <div class="wrap section">
+    <h2>{c.giveTitle}</h2>
+    <div>
+      <p class="lead">{c.giveText}</p>
+      <p class="actions">
+        <a class="button" href={href('donate', lang)}>{c.giveButton}</a>
+        <a class="button secondary" href={href('transparency', lang)}>{c.giveLink}</a>
+      </p>
+      <p class="small">{t.notDeductible}</p>
+    </div>
+  </div>
+</section>
+
+<section class="place wrap section">
+  <div>
+    <h2>{c.placeTitle}</h2>
+    <p>{c.placeText}</p>
+    <p><a href={href('contact', lang)}>{c.placeLink}</a></p>
+  </div>
+  <Photo src={building} alt={c.placeAlt} sizes="(max-width: 48rem) 100vw, 700px" />
+</section>
+
+<style>
+  .hero { background: var(--wall); overflow: hidden; --cell: 5vw; }
+  .top { display: grid; grid-template-columns: calc(9 * var(--cell)) calc(9 * var(--cell)); }
+  .copy { position: relative; z-index: 1; padding: calc(0.75 * var(--cell)) calc(0.5 * var(--cell)) calc(1.4 * var(--cell)) 0; margin-left: max(var(--gutter), (100vw - var(--page)) / 2); display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; }
+  .hero h1 { font-size: clamp(2.5rem, 4.5vw, 4.75rem); }
+  /* The photo sits on the blocks like one more piece: 9 cells by 6. */
+  .photo { align-self: end; margin-top: var(--cell); height: calc(6 * var(--cell)); }
+  .photo :global(picture), .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .hero > :global(.wide) { margin-top: calc(-1 * var(--cell)); }
+  .hero > :global(.narrow) { display: none; }
+  @media (max-width: 56rem) {
+    .top { grid-template-columns: 1fr; }
+    .copy { margin: 0; padding: 2.25rem var(--gutter) 2rem; }
+    .photo { margin: 0; height: auto; aspect-ratio: 3 / 2; }
+    .hero { --cell: 10vw; }
+    .hero > :global(.wide) { display: none; }
+    .hero > :global(.narrow) { display: block; margin-top: calc(-1 * var(--cell)); position: relative; }
+  }
+
+  .programs-title { margin-bottom: 1.75rem; }
+
+  .story { background: var(--wall-pale); }
+  .story .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .portrait { align-self: stretch; }
+  .portrait :global(picture), .portrait :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
+  .text { padding-block: var(--section); max-width: var(--measure); }
+  .text > * + * { margin-top: 1.25rem; }
+
+  .give { background: var(--block-yellow); }
+  .give .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; }
+  .give h2 { font-size: var(--text-h1); }
+  .give div > * + * { margin-top: 1.5rem; }
+
+  .place { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .place div > * + * { margin-top: 1.25rem; }
+  .text p > a, .place p > a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+  @media (max-width: 48rem) {
+    .story .wrap, .give .wrap, .place { grid-template-columns: 1fr; }
+    .story .wrap { padding-inline: 0; gap: 0; }
+    .portrait { aspect-ratio: 1; }
+    .text { padding: 2.5rem var(--gutter) var(--section); }
+  }
+</style>

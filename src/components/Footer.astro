@@ -1,0 +1,48 @@
+---
+import Blocks from './Blocks.astro';
+import { href, type Lang, type PageKey } from '../lib/routes';
+import { email } from '../lib/site';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const links: [PageKey, string][] = [
+  ['about', t.about], ['transparency', t.transparency], ['programs', t.programs],
+  ['sponsor', t.sponsor], ['volunteer', t.volunteer], ['donate', t.donate],
+  ['contact', t.contact], ['privacy', t.privacy],
+];
+---
+<footer class="on-dark">
+  <div class="course">
+    <Blocks rows={['....oo....b...........yy......r.........', 'bbbboogggbbbyyyrrrrggooyybbbbrrryyyogggb']} />
+  </div>
+  <div class="wrap inner">
+    <div>
+      <p class="motto">{t.motto}</p>
+      <p>{t.org}<br />{t.place}</p>
+      <p><a href={`mailto:${email}`}>{email}</a></p>
+    </div>
+    <nav aria-label={t.footerNav}>
+      {links.map(([key, label]) => <a href={href(key, lang)}>{label}</a>)}
+    </nav>
+    <p class="notes small">{t.notDeductible} {t.photoNote}</p>
+  </div>
+</footer>
+
+<style>
+  footer { background: var(--ink); color: var(--paper); }
+  .course { background: var(--paper); overflow: hidden; }
+  .course > :global(svg) { width: max(100%, 60rem); max-width: none; }
+  /* The strip above the blocks continues whatever colour the page ended on. */
+  :global(main:has(> .support)) + footer .course { background: var(--wall-pale); }
+  .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; padding-block: 3.5rem; }
+  .inner > div > p + p { margin-top: 0.5rem; }
+  .motto { font: 800 var(--text-h2) / 1.08 var(--display); max-width: 14ch; margin-bottom: 1rem; }
+  a { color: inherit; }
+  a:hover { color: var(--block-yellow); }
+  div > p > a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+  nav { columns: 2; }
+  nav a { display: flex; align-items: center; min-height: 2.75rem; }
+  .notes { grid-column: 1 / -1; }
+  @media (max-width: 44rem) { .inner { grid-template-columns: 1fr; } }
+</style>

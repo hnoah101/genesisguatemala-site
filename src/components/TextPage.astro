@@ -1,0 +1,50 @@
+---
+import { getEntry, render } from 'astro:content';
+import Photo from './Photo.astro';
+import Pending from './Pending.astro';
+import ProgramWall from './ProgramWall.astro';
+import Support from './Support.astro';
+import { paymentLinks } from '../lib/site';
+import { href, type Lang, type PageKey } from '../lib/routes';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const entry = (await getEntry('pages', `${lang}/${page}`))!;
+const { Content } = await render(entry);
+const { data } = entry;
+const giving = (await getEntry('giving', lang))!.data;
+const monthly = giving.options.find((o) => o.link === 'monthly')!;
+const { data: home } = (await getEntry('home', lang))!;
+const t = ui[lang];
+---
+<div class:list={['wrap head', { split: data.photo }]}>
+  <div>
+    <h1>{data.title}</h1>
+    {data.lead && <p class="lead">{data.lead}</p>}
+    {page === 'sponsor' && (
+      <p class="actions"><a class="button" href={paymentLinks.monthly}>{monthly.button}</a></p>
+    )}
+    {page === 'thanks' && <p class="actions"><a class="button" href={href('programs', lang)}>{home.seePrograms}</a></p>}
+  </div>
+  {data.photo && <Photo src={data.photo} alt={data.photoAlt ?? ''} sizes="(max-width: 48rem) 100vw, 620px" eager />}
+</div>
+<div class="wrap body">
+  {page === 'programs' ? <ProgramWall lang={lang} heading="h2" /> : <div class="prose"><Content /></div>}
+  {page === 'about' && <p class="next"><a href={href('transparency', lang)}>{t.transparency}</a></p>}
+  <Pending lang={lang} items={data.pending} />
+</div>
+{['about', 'programs', 'transparency'].includes(page) && <Support lang={lang} />}
+
+<style>
+  .head { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2rem, 5vw, 3.5rem); }
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: center; }
+  .split :global(img) { max-height: 34rem; width: 100%; object-fit: cover; }
+  .lead { margin-top: 1.25rem; }
+  .actions { margin-top: 1.75rem; }
+  .body { padding-bottom: var(--section); }
+  .next { margin-top: 1.5rem; }
+  .next a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  .prose :global(blockquote) { margin-inline: 0; font-size: var(--text-lead); padding: 1.5rem; background: var(--wall-pale); }
+  .prose :global(blockquote p + p) { margin-top: 0.75rem; font-size: var(--text-small); }
+  @media (max-width: 48rem) { .split { grid-template-columns: 1fr; } }
+</style>

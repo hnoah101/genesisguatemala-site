@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { href, langs, type Lang, type PageKey } from '../lib/routes';
+import { email, isDraft } from '../lib/site';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang; page: PageKey; title: string; description: string }
+const { lang, page, title, description } = Astro.props;
+const t = ui[lang];
+const abs = (path: string) => new URL(path, Astro.site).href;
+const fullTitle = page === 'home' ? `${t.org}, San Andrés Itzapa` : `${title} | ${t.org}`;
+const noindex = isDraft || page === 'thanks';
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'NGO',
+  name: 'Project Genesis',
+  alternateName: 'Proyecto Génesis',
+  url: abs('/'),
+  logo: abs('/logo.svg'),
+  email,
+  foundingDate: '2012',
+  address: { '@type': 'PostalAddress', addressLocality: 'San Andrés Itzapa', addressRegion: 'Chimaltenango', addressCountry: 'GT' },
+};
+---
+<!doctype html>
+<html lang={lang === 'es' ? 'es-GT' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={abs(href(page, lang))} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(href(page, l))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(href(page, 'en'))} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/fonts/sansita-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/asap-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.org} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(href(page, lang))} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_GT' : 'en_US'} />
+    <meta property="og:image" content={abs('/share.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {page === 'home' && <script type="application/ld+json" set:html={JSON.stringify(org)} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>
+
+<style>
+  main:focus { outline: none; }
+</style>

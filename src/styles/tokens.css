@@ -1,0 +1,56 @@
+/* Single source of truth for colour, type, space and motion. See design.md. */
+@font-face {
+  font-family: 'Sansita';
+  src: url('/fonts/sansita-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Asap';
+  src: url('/fonts/asap-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  /* Surfaces and text */
+  --paper: #ffffff;
+  --ink: #09353e; /* logo tree */
+  --muted: #45646b;
+  --rule: #c9d9de;
+  --accent: #612c7b; /* logo lettering */
+  --accent-strong: #471d5c;
+  --on-accent: #ffffff;
+  --focus: #0b4da2;
+
+  /* The painted wall: sampled from the mural on the project's building */
+  --wall: #49b3dc;
+  --wall-pale: #e2f3fa;
+  --block-yellow: #f2dd00;
+  --block-red: #d3142e;
+  --block-green: #1f7a54;
+  --block-blue: #0b4da2;
+  --block-orange: #ee6a35;
+
+  --display: 'Sansita', 'Trebuchet MS', sans-serif;
+  --body: 'Asap', 'Segoe UI', system-ui, sans-serif;
+
+  --text-small: 0.9375rem;
+  --text-body: 1.125rem;
+  --text-lead: clamp(1.1875rem, 1.05rem + 0.5vw, 1.375rem);
+  --text-h3: 1.5rem;
+  --text-h2: clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem);
+  --text-h1: clamp(2.5rem, 1.55rem + 3.6vw, 4.5rem);
+
+  --page: clamp(72rem, 70vw, 84rem);
+  --measure: 38rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --section: clamp(3.5rem, 8vw, 6.5rem);
+
+  --radius-control: 6px;
+  --mortar: 4px;
+  --line: 2px;
+
+  --quick: 140ms;
+  --settle: 900ms;
+}

@@ -1,0 +1,70 @@
+---
+import { getEntry } from 'astro:content';
+import Blocks from './Blocks.astro';
+import Photo from './Photo.astro';
+import { pieces } from '../lib/pieces';
+import { href, programKeys, type Lang } from '../lib/routes';
+interface Props { lang: Lang; heading?: 'h2' | 'h3' }
+const { lang, heading: Heading = 'h3' } = Astro.props;
+const programs = await Promise.all(
+  programKeys.map(async (key) => ({ key, ...pieces[key], data: (await getEntry('programs', `${lang}/${key}`))!.data })),
+);
+---
+<ul class="wall">
+  {programs.map(({ key, paint, rows, data }) => (
+    <li class={key}>
+      <a class:list={['tile', paint, { 'on-dark': paint !== 'yellow' }]} href={href(key, lang)}>
+        <span class="piece" style={`--cols:${rows[0].length}`}><Blocks rows={rows} /></span>
+        <Heading class="name">{data.title}</Heading>
+        <p>{data.summary}</p>
+      </a>
+      {data.photo && (
+        <div class="photo"><Photo src={data.photo} alt={data.photoAlt ?? ''} sizes="(max-width: 40rem) 100vw, (max-width: 60rem) 50vw, 384px" /></div>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .wall { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: minmax(19rem, auto); gap: var(--mortar); }
+  li { display: contents; }
+  .tile { display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; text-decoration: none; color: var(--ink); }
+  .tile p { margin-top: 0.5rem; line-height: 1.45; font-size: 1.0625rem; }
+  .name { font-size: var(--text-h3); line-height: 1.15; }
+  .tile:hover .name { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.15em; }
+  .tile:focus-visible { outline-offset: -7px; }
+  .yellow { background: var(--block-yellow); }
+  .red { background: var(--block-red); }
+  .green { background: var(--block-green); }
+  .blue { background: var(--block-blue); }
+  .on-dark { color: var(--paper); }
+  .piece { width: calc(var(--cols) * 1.75rem); margin-bottom: auto; padding-bottom: 1rem; }
+  .piece :global(rect) { fill: currentColor; stroke: var(--paint, rgb(0 0 0 / 0.4)); stroke-width: 0.08; }
+  .yellow .piece { --paint: var(--block-yellow); }
+  .red .piece { --paint: var(--block-red); }
+  .green .piece { --paint: var(--block-green); }
+  .blue .piece { --paint: var(--block-blue); }
+  .photo { overflow: hidden; }
+  .photo :global(picture), .photo :global(img) { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Joints never line up between courses, the way a block wall is laid. */
+  .education .photo { grid-area: 1 / 1 / 2 / 5; }
+  .education .tile { grid-area: 1 / 5 / 2 / 9; }
+  .nutrition .tile { grid-area: 1 / 9 / 2 / 13; }
+  .health .tile { grid-area: 2 / 1 / 3 / 4; }
+  .vocational .photo { grid-area: 2 / 4 / 3 / 7; }
+  .vocational .tile { grid-area: 2 / 7 / 3 / 10; }
+  .nutrition .photo { grid-area: 2 / 10 / 3 / 13; }
+
+  @media (max-width: 60rem) {
+    .wall { grid-template-columns: repeat(2, 1fr); grid-auto-rows: minmax(15rem, auto); }
+    .wall li > * { grid-area: auto; }
+    .wall .health .tile { grid-column: 1 / -1; }
+  }
+  @media (max-width: 40rem) {
+    .wall { grid-template-columns: 1fr; grid-auto-rows: auto; }
+    .wall .health .tile { grid-column: auto; }
+    .photo { aspect-ratio: 3 / 2; }
+    .piece { padding-bottom: 2.5rem; }
+  }
+</style>

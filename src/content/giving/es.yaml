@@ -1,0 +1,29 @@
+title: Donar
+description: Done a Proyecto Génesis una vez o cada mes. Cómo se procesa su donación y cómo llega a San Andrés Itzapa.
+lead: Su donación apoya las clases, la alimentación, la salud y la formación para el trabajo de niños y familias de San Andrés Itzapa.
+options:
+  - link: monthly
+    title: US$30 cada mes
+    text: Nos ayuda a planificar el año escolar. Puede cancelar cuando quiera; solo escríbanos.
+    button: Donar US$30 al mes
+  - link: once
+    title: Una sola vez
+    text: El monto que usted quiera, una vez.
+    button: Donar una vez
+  - link: yearly
+    title: US$365 cada año
+    text: Un dólar al día, en un solo pago al año.
+    button: Donar US$365 al año
+linkPending: Este enlace de pago de Stripe todavía no se ha creado.
+questionsTitle: Antes de donar
+questions:
+  - q: ¿Mi donación es deducible de impuestos?
+    a: No en Estados Unidos. Proyecto Génesis es una organización sin fines de lucro inscrita en Guatemala, pero no en Estados Unidos. Estamos buscando una organización aliada allá que lo haga posible.
+  - q: ¿Cómo llega el dinero a Guatemala?
+    a: Stripe procesa el pago con tarjeta, en dólares. El dinero llega a la cuenta de una persona voluntaria en Estados Unidos, que lo envía a Proyecto Génesis en Guatemala.
+  - q: ¿Cómo cambio o cancelo una donación mensual?
+    a: Escriba a info@genesisguatemala.org y hacemos el cambio o la cancelación.
+pending:
+  - Si se nombra a la persona voluntaria que tiene la cuenta de Stripe.
+  - Cada cuánto se envía el dinero a Guatemala.
+  - Si se puede donar en quetzales a la cuenta bancaria de Proyecto Génesis en Guatemala.

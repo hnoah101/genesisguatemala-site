@@ -1,0 +1,62 @@
+---
+import { getEntry } from 'astro:content';
+import Pending from './Pending.astro';
+import { isDraft, paymentLinks } from '../lib/site';
+import { href, type Lang } from '../lib/routes';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const { data: c } = (await getEntry('giving', lang))!;
+const t = ui[lang];
+const options = c.options
+  .map((o) => ({ ...o, url: paymentLinks[o.link] }))
+  .filter((o) => o.url || isDraft);
+---
+<div class="top">
+  <div class="wrap">
+    <div>
+      <h1>{c.title}</h1>
+      <p class="lead">{c.lead}</p>
+      <p class="notice">{t.notDeductible}</p>
+    </div>
+    <ul>
+      {options.map((o) => (
+        <li>
+          <h2>{o.title}</h2>
+          <p>{o.text}</p>
+          {o.url
+            ? <a class="button" href={o.url}>{o.button}</a>
+            : <p class="missing small">{c.linkPending}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+<div class="wrap section">
+  <h2>{c.questionsTitle}</h2>
+  <dl>
+    {c.questions.map(({ q, a }) => (<div><dt>{q}</dt><dd>{a}</dd></div>))}
+  </dl>
+  <p class="more"><a href={href('transparency', lang)}>{t.transparency}</a></p>
+  <Pending lang={lang} items={c.pending} />
+</div>
+
+<style>
+  .top { background: var(--block-yellow); }
+  .top .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 6vw, 5rem); padding-block: clamp(2.5rem, 6vw, 5rem); align-items: start; }
+  .lead { margin-top: 1.25rem; }
+  .notice { margin-top: 1.25rem; font-weight: 650; }
+  ul { list-style: none; padding: 0; background: var(--paper); }
+  li { padding: 1.75rem; }
+  li + li { border-top: var(--mortar) solid var(--block-yellow); }
+  li h2 { font-size: var(--text-h3); }
+  li p { margin-top: 0.35rem; }
+  li .button { margin-top: 1.25rem; }
+  .missing { margin-top: 1rem; padding: 0.75rem 1rem; border: var(--line) dashed var(--muted); }
+  dl { margin-top: 1.5rem; display: grid; gap: 1.75rem; max-width: var(--measure); }
+  dt { font-weight: 700; }
+  dd { margin-top: 0.25rem; }
+  .more { margin-top: 1.5rem; }
+  .more a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  @media (max-width: 48rem) { .top .wrap { grid-template-columns: 1fr; } }
+</style>
