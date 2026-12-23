@@ -14,6 +14,7 @@ const { Content } = await render(entry);
 const { data } = entry;
 const giving = (await getEntry('giving', lang))!.data;
 const monthly = giving.options.find((o) => o.link === 'monthly')!;
+const { data: home } = (await getEntry('home', lang))!;
 const t = ui[lang];
 ---
 <div class:list={['wrap head', { split: data.photo }]}>
@@ -23,7 +24,7 @@ const t = ui[lang];
     {page === 'sponsor' && (
       <p class="actions"><a class="button" href={paymentLinks.monthly}>{monthly.button}</a></p>
     )}
-    {page === 'thanks' && <p class="actions"><a class="button" href={href('programs', lang)}>{t.programs}</a></p>}
+    {page === 'thanks' && <p class="actions"><a class="button" href={href('programs', lang)}>{home.seePrograms}</a></p>}
   </div>
   {data.photo && <Photo src={data.photo} alt={data.photoAlt ?? ''} sizes="(max-width: 48rem) 100vw, 620px" eager />}
 </div>

@@ -52,6 +52,10 @@ Donation options with no payment link show as pending in draft builds and are le
 
 One moment: the red piece drops into its gap in the home hero, one cell at a time. Nothing else moves by itself. A global `prefers-reduced-motion` rule turns all motion off.
 
+## Page weight
+
+Budget: 350 KB for a whole page on a phone, first visit. Measured 23 Dec 2026 on a 390px, 3x screen, scrolled to the end: home 344 KB, every other page type under 210 KB. `Photo.astro` sends 3x phones a smaller file on purpose.
+
 ## Content
 
 - Never publish a number, quote, partner or promise without a source. Put it under `pending:` in the page's file; draft builds show it in a dashed box.
