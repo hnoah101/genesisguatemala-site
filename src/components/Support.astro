@@ -1,0 +1,22 @@
+---
+import { href, type Lang } from '../lib/routes';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="support">
+  <div class="wrap">
+    <div>
+      <h2>{t.supportTitle}</h2>
+      <p>{t.supportText}</p>
+    </div>
+    <a class="button" href={href('donate', lang)}>{t.donate}</a>
+  </div>
+</section>
+
+<style>
+  .support { background: var(--wall-pale); }
+  .wrap { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding-block: 3rem; }
+  p { margin-top: 0.5rem; max-width: var(--measure); }
+</style>

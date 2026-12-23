@@ -1,0 +1,59 @@
+---
+import { href, type Lang, type PageKey } from '../lib/routes';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang; page?: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'es' : 'en';
+const programPages: PageKey[] = ['programs', 'education', 'nutrition', 'health', 'vocational'];
+const links = [
+  { key: 'about', label: t.about, on: page === 'about' || page === 'transparency' },
+  { key: 'programs', label: t.programs, on: !!page && programPages.includes(page) },
+  { key: 'volunteer', label: t.volunteer, on: page === 'volunteer' },
+  { key: 'contact', label: t.contact, on: page === 'contact' },
+] as const;
+const current = (key: PageKey, on: boolean) => (page === key ? 'page' : on ? 'true' : undefined);
+---
+<header>
+  <div class="wrap bar">
+    <a class="logo" href={href('home', lang)} aria-label={t.org}><img src="/logo.svg" alt="" width="166" height="68" /></a>
+    <nav class="wide" aria-label={t.mainNav}>
+      {links.map((l) => <a href={href(l.key, lang)} aria-current={current(l.key, l.on)}>{l.label}</a>)}
+    </nav>
+    <a class="lang" href={href(page ?? 'home', other)} hreflang={other} lang={other}>{t.switchTo}</a>
+    <a class="button" href={href('donate', lang)} aria-current={page === 'donate' ? 'page' : undefined}>{t.donate}</a>
+    <details class="narrow">
+      <summary>{t.menu}</summary>
+      <nav aria-label={t.mainNav}>
+        {links.map((l) => <a href={href(l.key, lang)} aria-current={current(l.key, l.on)}>{l.label}</a>)}
+        <a href={href(page ?? 'home', other)} hreflang={other} lang={other}>{t.switchTo}</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<style>
+  header { background: var(--paper); position: relative; z-index: 5; }
+  .bar { display: flex; align-items: center; gap: 0.5rem 1.25rem; min-height: 5.75rem; }
+  .logo { margin-right: auto; display: flex; align-items: center; min-height: 2.75rem; }
+  .logo img { width: 10.375rem; height: auto; }
+  .wide { display: flex; gap: 0.25rem; }
+  .wide a, .lang, summary, .narrow nav a {
+    display: flex; align-items: center; min-height: 2.75rem; padding-inline: 0.75rem;
+    color: var(--ink); text-decoration: none; font-weight: 550;
+  }
+  .wide a:hover, .lang:hover, .narrow nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  [aria-current]:not(.button) { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--wall); }
+  .narrow { display: none; }
+  summary { cursor: pointer; list-style: none; border: var(--line) solid var(--ink); border-radius: var(--radius-control); min-height: 3rem; }
+  summary::-webkit-details-marker { display: none; }
+  .narrow nav { position: absolute; inset: 100% 0 auto; background: var(--paper); border-block: var(--line) solid var(--ink); padding: 0.5rem var(--gutter) 1rem; }
+  .narrow nav a { min-height: 3rem; padding-inline: 0; font-size: var(--text-h3); }
+  @media (max-width: 56rem) {
+    .wide, .lang { display: none; }
+    .narrow { display: block; }
+    .bar { gap: 0.625rem; min-height: 4.75rem; }
+    .logo img { width: 7.75rem; }
+    .button { padding-inline: 1rem; }
+  }
+</style>

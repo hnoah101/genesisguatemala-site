@@ -1,0 +1,64 @@
+---
+import { getEntry, render } from 'astro:content';
+import Blocks from './Blocks.astro';
+import Photo from './Photo.astro';
+import Pending from './Pending.astro';
+import Support from './Support.astro';
+import { pieces } from '../lib/pieces';
+import { href, programKeys, type Lang, type ProgramKey } from '../lib/routes';
+import { ui } from '../lib/ui';
+interface Props { lang: Lang; page: ProgramKey }
+const { lang, page } = Astro.props;
+const entry = (await getEntry('programs', `${lang}/${page}`))!;
+const { Content } = await render(entry);
+const { data } = entry;
+const piece = pieces[page];
+const others = await Promise.all(
+  programKeys.filter((k) => k !== page).map(async (key) => ({ key, title: (await getEntry('programs', `${lang}/${key}`))!.data.title })),
+);
+---
+<div class:list={['head', piece.paint, { 'on-dark': piece.paint !== 'yellow' }]}>
+  <div class="wrap">
+    <div>
+      <h1>{data.title}</h1>
+      <p class="lead">{data.summary}</p>
+    </div>
+    <div class="piece" style={`--cols:${piece.rows[0].length}`}><Blocks rows={piece.rows} /></div>
+  </div>
+</div>
+<div class:list={['wrap section body', { solo: !data.photo }]}>
+  <div>
+    <div class="prose"><Content /></div>
+    <Pending lang={lang} items={data.pending} />
+  </div>
+  {data.photo && <Photo src={data.photo} alt={data.photoAlt ?? ''} sizes="(max-width: 48rem) 100vw, 560px" eager />}
+</div>
+<nav class="wrap others" aria-labelledby="others">
+  <h2 id="others">{ui[lang].otherPrograms}</h2>
+  <ul>{others.map((o) => <li><a href={href(o.key, lang)}>{o.title}</a></li>)}</ul>
+</nav>
+<Support lang={lang} />
+
+<style>
+  .head { color: var(--ink); }
+  .head .wrap { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+  .head .lead { margin-top: 1rem; }
+  .yellow { background: var(--block-yellow); --paint: var(--block-yellow); }
+  .red { background: var(--block-red); --paint: var(--block-red); }
+  .green { background: var(--block-green); --paint: var(--block-green); }
+  .blue { background: var(--block-blue); --paint: var(--block-blue); }
+  .on-dark { color: var(--paper); }
+  .piece { width: calc(var(--cols) * clamp(2.25rem, 6vw, 5rem)); }
+  .piece :global(rect) { fill: currentColor; stroke: var(--paint); stroke-width: 0.06; }
+  .body { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
+  .body.solo { grid-template-columns: 1fr; }
+  .others { padding-bottom: var(--section); }
+  .others h2 { font-size: var(--text-h3); }
+  .others ul { list-style: none; padding: 0; margin-top: 0.5rem; display: flex; flex-wrap: wrap; gap: 0 2rem; }
+  .others a { display: flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+  @media (max-width: 48rem) {
+    .head .wrap, .body { grid-template-columns: 1fr; }
+    .head .piece { order: -1; }
+    .body > :global(picture) { order: -1; }
+  }
+</style>

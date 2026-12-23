@@ -1,0 +1,36 @@
+---
+/**
+ * The painted blocks from the mural on the project's building.
+ * Each string is a row; each letter is a paint colour; a dot is bare wall.
+ * Capital letters mark the piece that drops into place on load.
+ */
+interface Props { rows: string[]; class?: string; drop?: boolean }
+const { rows, class: cls, drop = false } = Astro.props;
+const paint: Record<string, string> = { y: 'yellow', r: 'red', g: 'green', b: 'blue', o: 'orange' };
+const cells = rows.flatMap((row, y) =>
+  [...row].flatMap((ch, x) => (ch === '.' ? [] : [{ x, y, paint: paint[ch.toLowerCase()], falls: ch !== ch.toLowerCase() }])),
+);
+const still = cells.filter((c) => !c.falls);
+const falling = cells.filter((c) => c.falls);
+---
+<svg class:list={['blocks', cls]} viewBox={`0 0 ${rows[0].length} ${rows.length}`} aria-hidden="true" focusable="false">
+  {still.map((c) => <rect x={c.x} y={c.y} width="1" height="1" class={c.paint} />)}
+  {falling.length > 0 && (
+    <g class:list={{ falling: drop }}>
+      {falling.map((c) => <rect x={c.x} y={c.y} width="1" height="1" class={c.paint} />)}
+    </g>
+  )}
+</svg>
+
+<style>
+  .blocks { width: 100%; height: auto; overflow: visible; }
+  rect { stroke: rgb(0 0 0 / 0.22); stroke-width: 0.03; }
+  .yellow { fill: var(--block-yellow); }
+  .red { fill: var(--block-red); }
+  .green { fill: var(--block-green); }
+  .blue { fill: var(--block-blue); }
+  .orange { fill: var(--block-orange); }
+  /* One cell at a time, the way the pieces move in the game the mural quotes. */
+  .falling { animation: drop var(--settle) steps(6, end) 250ms backwards; }
+  @keyframes drop { from { transform: translateY(-6px); } }
+</style>

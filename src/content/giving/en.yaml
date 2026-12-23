@@ -1,0 +1,28 @@
+title: Donate
+description: Give to Project Genesis once or every month. How your gift is processed, and how it reaches San Andrés Itzapa.
+lead: Your gift supports classes, meals, health care and job training for children and families in San Andrés Itzapa.
+options:
+  - link: monthly
+    title: "$30 every month"
+    text: Helps us plan the school year. You can stop at any time by writing to us.
+    button: Give $30 a month
+  - link: once
+    title: One gift
+    text: Any amount, one time.
+    button: Give once
+  - link: yearly
+    title: "$365 every year"
+    text: A dollar a day, paid once a year.
+    button: Give $365 a year
+linkPending: This Stripe payment link has not been created yet.
+questionsTitle: Before you give
+questions:
+  - q: Is my gift tax-deductible?
+    a: No. Project Genesis is a registered nonprofit in Guatemala, but not in the United States, so US donors cannot deduct their gifts. We are looking for a US partner that would make this possible.
+  - q: How does the money get to Guatemala?
+    a: Stripe processes your card. The payment goes to an account held by a volunteer in the United States, who sends the money to Project Genesis in Guatemala.
+  - q: How do I change or stop a monthly gift?
+    a: Write to info@genesisguatemala.org and we will change it or cancel it.
+pending:
+  - Whether to name the volunteer who holds the Stripe account.
+  - How often money is sent to Guatemala.

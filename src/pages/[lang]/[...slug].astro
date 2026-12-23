@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import DonatePage from '../../components/DonatePage.astro';
+import Home from '../../components/Home.astro';
+import ProgramPage from '../../components/ProgramPage.astro';
+import TextPage from '../../components/TextPage.astro';
+import { langs, programKeys, routes, type Lang, type PageKey, type ProgramKey } from '../../lib/routes';
+
+export function getStaticPaths() {
+  return langs.flatMap((lang) =>
+    (Object.keys(routes) as PageKey[]).map((page) => ({
+      params: { lang, slug: routes[page][lang] || undefined },
+      props: { lang, page },
+    })),
+  );
+}
+
+const { lang, page } = Astro.props as { lang: Lang; page: PageKey };
+const isProgram = (key: PageKey): key is ProgramKey => (programKeys as readonly string[]).includes(key);
+
+const entry =
+  page === 'home' ? await getEntry('home', lang)
+  : page === 'donate' ? await getEntry('giving', lang)
+  : isProgram(page) ? await getEntry('programs', `${lang}/${page}`)
+  : await getEntry('pages', `${lang}/${page}`);
+if (!entry) throw new Error(`Missing content for ${lang}/${page}`);
+const { title, description } = entry.data;
+---
+<Base lang={lang} page={page} title={title} description={description}>
+  {page === 'home' ? <Home lang={lang} />
+    : page === 'donate' ? <DonatePage lang={lang} />
+    : isProgram(page) ? <ProgramPage lang={lang} page={page} />
+    : <TextPage lang={lang} page={page} />}
+</Base>
